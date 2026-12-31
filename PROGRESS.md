@@ -1,22 +1,21 @@
 # Progress
 
 ## Done
-- **Phase 0:**
-  - Python 3.11.9 `.venv` set up with all Phase 1 dependencies.
-  - GitHub (`main`), Kaggle (`~/.kaggle/kaggle.json`), and Google Earth Engine (`project='flood-field-mapping'`) all connected and verified.
-- **Phase 1 (Feasibility check — complete, awaiting user approval):**
-  - **Sentinel-1 IW (Asc rel=85, EPSG:32645, 10 m) via Earth Engine (`src/fetch_s1.py`):**
-    - Before: `2024-09-24 12:21 UTC` (`S1A_IW_GRDH_1SDV_20240924T122146_20240924T122211_055807_06D1A1_E18D`), `VH < -20 dB`: 12.6%.
-    - After: `2024-10-06 12:21 UTC` (`S1A_IW_GRDH_1SDV_20241006T122147_20241006T122212_055982_06D887_A776`), `VH < -20 dB`: 28.3%.
-    - Clear new dark floodwater plume visible in `outputs/phase1_s1_before_after.png` west of the river/embankment.
-  - **FTW "detected fields" (`kiratpur_ftw_prue_seasonal_fields.geojson`):**
-    - Best result kept: **FTW PRUE seasonal** (`2023-11-18` + `2024-03-12`, PB `05.10` rescaled `-1000` to `3.0`): **5,880 detected fields**, **678.11 ha** total, **0.09 ha** median (`outputs/phase1_ftw_prue_seasonal_fields.png`).
-  - **Scope rule for Phase 4:** Total flooded cropland will use **ESA WorldCover cropland**, and FTW polygons will be used only for field-level results labelled **"detected fields"**.
+- **Phase 0 & Phase 1:** Repo, `.venv`, GitHub, Kaggle, Earth Engine (`flood-field-mapping`) all connected; Sentinel-1 before (`2024-09-24`) & after (`2024-10-06`) saved; FTW PRUE seasonal (`5,880` detected fields, `678.11 ha`) kept.
+- **Phase 2 (Sen1Floods11 v1.1 data, tests, & VH baseline):**
+  - Downloaded Sen1Floods11 v1.1 `S1Hand` (446), `LabelHand` (446), and official splits (`train=252`, `valid=89`, `test=90`, `bolivia=15`).
+  - Built `src/dataset.py` (VV/VH dB clipped to `[-30, 0]`, scaled to `[0, 1]`, `-1` ignore mask) and `src/metrics.py` (`MaskedBCEDiceLoss`, IoU/precision/recall/F1).
+  - Unit tests (`tests/test_metrics_and_mask.py`) passed: `3 passed`.
+  - VH threshold baseline (`src/baseline.py`), tuned on validation only (**`-23.0 dB`**):
+    - `valid` (89): IoU `0.4936`, Precision `0.6688`, Recall `0.6532`, F1 `0.6609`
+    - `test` (90): IoU `0.5302`, Precision `0.7139`, Recall `0.6733`, F1 `0.6930`
+    - `bolivia` (15): IoU `0.5780`, Precision `0.8561`, Recall `0.6401`, F1 `0.7325`
+  - Added `src/train_unet.py` for Phase 3 U-Net (ResNet-34 ImageNet encoder).
 
-## Next (after user approval)
-- **Phase 2:** Download Sen1Floods11 v1.1 hand-labelled Sentinel-1 chips, labels, and official splits; build data loader and VH threshold baseline; add unit tests for `-1` mask and metrics; evaluate on test and Bolivia splits.
+## Next
+- **Phase 3:** Upload `sen1floods11` S1Hand+LabelHand+splits to Kaggle Dataset, run a **1-epoch** smoke-test on Kaggle GPU, then run full training (up to 50 epochs with early stopping) and report the results table against the baseline.
 
 ## How to run
 1. Activate `.venv`: `.\.venv\Scripts\Activate.ps1`
-2. Fetch Sentinel-1 & render preview: `.\.venv\Scripts\python.exe src\fetch_s1.py`
-3. Render FTW preview: `.\.venv\Scripts\python.exe src\plot_ftw_preview.py`
+2. Run unit tests: `.\.venv\Scripts\python.exe -m pytest -q`
+3. Run VH baseline: `.\.venv\Scripts\python.exe -m src.baseline`
