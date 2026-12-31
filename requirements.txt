@@ -1,0 +1,25 @@
+# Core & Deep Learning
+numpy
+pandas
+matplotlib
+Pillow
+scikit-image
+torch
+segmentation-models-pytorch
+
+# Geospatial & Satellite
+rasterio
+geopandas
+shapely
+pyproj
+earthengine-api
+ftw-tools
+
+# Kaggle & App
+kaggle
+streamlit
+folium
+streamlit-folium
+
+# Testing
+pytest

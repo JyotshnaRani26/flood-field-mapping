@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & credentials
+.env
+*.pem
+*.key
+kaggle.json
+.kaggle/
+earthengine/
+
+# Large data, rasters, and model weights
+data/
+*.tif
+*.tiff
+*.vrt
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.zip
+*.tar.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
