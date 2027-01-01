@@ -2,9 +2,23 @@
 
 **Live app:** https://flood-field-mapping.streamlit.app
 
-An end-to-end satellite flood-mapping case study that trains a U-Net (ResNet-34) on Sentinel-1 radar, compares it against a `-23.0 dB` VH threshold baseline, removes permanent water, quantifies flooded cropland via ESA WorldCover, and overlays flood masks onto pretrained Fields of The World (FTW) detected field boundaries for the **29–30 September 2024 Kosi embankment breach** in Kiratpur block, Darbhanga, Bihar.
+Which farmland went under water after the September 2024 Kosi embankment breach? This project trains a U-Net on Sentinel-1 radar (which sees through cloud) to estimate it over a 10 km × 10 km area in Bihar.
 
-> **Important:** This is an exploratory case study. **No ground-truth flood extent or cadastral field-boundary validation data exists for Bihar**, so India figures are estimates rather than validated accuracy measurements.
+![Estimated new flood and U-Net vs threshold disagreement](outputs/phase4_flood_map.png)
+
+## Key results
+
+| | U-Net | VH threshold baseline |
+|---|---:|---:|
+| Water IoU, Sen1Floods11 test (90 chips) | **0.67** | 0.53 |
+| Water IoU, unseen Bolivia flood (15 chips) | **0.63** | 0.58 |
+| Estimated newly flooded cropland, Kiratpur | 2,050 ha | 1,177 ha |
+
+The IoU scores are measured on benchmark labels. The Kiratpur areas are estimates with no ground truth.
+
+**Built with:** Python, PyTorch, segmentation-models-pytorch, rasterio, GeoPandas, Google Earth Engine, Kaggle GPU, Streamlit, Folium
+
+**Field boundaries** come from the pretrained Fields of The World model, which was not trained or fine-tuned in this project.
 
 ---
 
@@ -26,33 +40,6 @@ An end-to-end satellite flood-mapping case study that trains a U-Net (ResNet-34)
 
 ---
 
-## Model Scores (Sen1Floods11 v1.1 Benchmark)
-
-| Model | Split | Water IoU | Precision | Recall | F1 |
-|---|---|---:|---:|---:|---:|
-| VH Threshold (`-23.0 dB`) | `valid` (89) | 0.4936 | 0.6688 | 0.6532 | 0.6609 |
-| **U-Net ResNet-34 (ep 28)** | `valid` (89) | **0.6421** | **0.7979** | **0.7668** | **0.7820** |
-| VH Threshold (`-23.0 dB`) | `test` (90) | 0.5302 | 0.7139 | 0.6733 | 0.6930 |
-| **U-Net ResNet-34 (ep 28)** | `test` (90) | **0.6706** | **0.7969** | **0.8088** | **0.8028** |
-| VH Threshold (`-23.0 dB`) | `bolivia` (15) | 0.5780 | **0.8561** | 0.6401 | 0.7325 |
-| **U-Net ResNet-34 (ep 28)** | `bolivia` (15) | **0.6310** | 0.7679 | **0.7796** | **0.7737** |
-
----
-
-## Estimated New Flood in Kiratpur (10 km Box on 6 October 2024)
-
-| Metric (`EPSG:32645`, box `10,120.35 ha`, WorldCover cropland `7,580.65 ha`) | U-Net (ResNet-34) | VH Baseline (`-23.0 dB`) |
-|---|---:|---:|
-| **Total estimated new flood (ha)** | **2,244.67** | 1,267.54 |
-| **Flooded cropland (ha)** | **2,050.33** | 1,177.17 |
-| **Flooded cropland (%)** | **27.05%** | 15.53% |
-| **Detected fields (`5,880` fields, `678.11 ha`) flooded area (ha)** | **173.20** | 118.57 |
-
-- **Model disagreement (all pixels):** Both agree on `973.62 ha`; U-Net only `1,271.05 ha`; `-23.0 dB` baseline only `293.92 ha`.
-- **Detected fields summary:** `1,553` detected fields are `>= 50%` flooded under U-Net; `3,345` detected fields are `< 0.1 ha` (`low_confidence`).
-
----
-
 ## Limitations
 
 - **No India validation data:** No ground-truth flood map or cadastral parcel boundary dataset is available here; all Bihar numbers are unvalidated estimates.
@@ -63,6 +50,19 @@ An end-to-end satellite flood-mapping case study that trains a U-Net (ResNet-34)
 
 ---
 
+## Run the app locally
+
+```bash
+git clone https://github.com/JyotshnaRani26/flood-field-mapping.git
+cd flood-field-mapping
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+To run the tests, install the full `requirements.txt` and `pytest`, then run `python -m pytest -q`.
+
+---
+
 ## Data Credits & Licences
 
 - **Sen1Floods11 v1.1** (Bonafilia et al., CVPRW 2020) — `CC BY 4.0`
@@ -70,15 +70,3 @@ An end-to-end satellite flood-mapping case study that trains a U-Net (ResNet-34)
 - **JRC Global Surface Water v1.4** (Pekel et al., 2016) — European Commission JRC / Copernicus
 - **ESA WorldCover 2021 v200** — ESA WorldCover consortium, `CC BY 4.0`
 - **Fields of The World (FTW) PRUE** (`prue_efnetb3_ccby`) — FTW / Kerner Lab / Taylor Geospatial, `CC BY 4.0`
-
----
-
-## Quick Start
-
-```powershell
-# Run unit tests
-.\.venv\Scripts\python.exe -m pytest -q
-
-# Run the lightweight Streamlit app locally
-.\.venv\Scripts\streamlit.exe run app\streamlit_app.py
-```
