@@ -1,0 +1,7 @@
+model,split,iou,precision,recall,f1
+VH Threshold (-23.0 dB),valid,0.4936,0.6688,0.6532,0.6609
+VH Threshold (-23.0 dB),test,0.5302,0.7139,0.6733,0.693
+VH Threshold (-23.0 dB),bolivia,0.578,0.8561,0.6401,0.7325
+U-Net ResNet-34 (ep 28),valid,0.6421,0.7979,0.7668,0.782
+U-Net ResNet-34 (ep 28),test,0.6706,0.7969,0.8088,0.8028
+U-Net ResNet-34 (ep 28),bolivia,0.631,0.7679,0.7796,0.7737
