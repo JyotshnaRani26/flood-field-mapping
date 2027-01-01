@@ -1,0 +1,37 @@
+{
+  "study_area": "Kiratpur block, Darbhanga, Bihar (10 km x 10 km box)",
+  "crs_area": "EPSG:32645",
+  "box_area_ha": 10120.35,
+  "s1_before_date": "2024-09-24",
+  "s1_after_date": "2024-10-06",
+  "jrc_permanent_water_ha": 63.84,
+  "worldcover_cropland_ha": 7580.65,
+  "unet": {
+    "total_new_flood_ha": 2244.67,
+    "flooded_cropland_ha": 2050.33,
+    "flooded_cropland_pct": 27.05
+  },
+  "baseline_vh_minus23db": {
+    "total_new_flood_ha": 1267.54,
+    "flooded_cropland_ha": 1177.17,
+    "flooded_cropland_pct": 15.53
+  },
+  "disagreement_all_pixels_ha": {
+    "both_flood_ha": 973.62,
+    "unet_only_ha": 1271.05,
+    "baseline_only_ha": 293.92
+  },
+  "disagreement_cropland_ha": {
+    "both_flood_ha": 949.33,
+    "unet_only_ha": 1101.0,
+    "baseline_only_ha": 227.84
+  },
+  "detected_fields_ftw_prue_seasonal": {
+    "count": 5880,
+    "total_area_ha": 678.11,
+    "low_confidence_count": 3345,
+    "unet_flooded_fields_gt50pct": 1553,
+    "unet_flooded_area_ha": 173.2,
+    "baseline_flooded_area_ha": 118.57
+  }
+}
