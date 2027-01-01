@@ -1,13 +1,10 @@
 # Farm Field Flood Mapping — Kiratpur Block, Darbhanga (2024 Kosi Breach)
 
+**Live app:** https://flood-field-mapping.streamlit.app
+
 An end-to-end satellite flood-mapping case study that trains a U-Net (ResNet-34) on Sentinel-1 radar, compares it against a `-23.0 dB` VH threshold baseline, removes permanent water, quantifies flooded cropland via ESA WorldCover, and overlays flood masks onto pretrained Fields of The World (FTW) detected field boundaries for the **29–30 September 2024 Kosi embankment breach** in Kiratpur block, Darbhanga, Bihar.
 
 > **Important:** This is an exploratory case study. **No ground-truth flood extent or cadastral field-boundary validation data exists for Bihar**, so India figures are estimates rather than validated accuracy measurements.
-
-## App Preview
-
-![Streamlit App Screenshot Placeholder](outputs/phase4_flood_map.png)
-*(Replace with a live screenshot of the deployed Streamlit Community Cloud app.)*
 
 ---
 
